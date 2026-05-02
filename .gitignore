@@ -1,0 +1,13 @@
+# Environment Variables (CRITICAL: DO NOT COMMIT API KEYS)
+.env
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# Optional: Ignore massive PDF downloads (uncomment if repo gets too big)
+# data/pdfs/*.pdf
+# data/raw_html/*.json

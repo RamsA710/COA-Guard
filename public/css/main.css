@@ -1,0 +1,224 @@
+:root {
+    --bg-color: #0a0a0a;
+    --text-main: #cccccc;
+    --text-highlight: #00ff41; /* Classic terminal green */
+    --card-bg: #121212;
+    --border-color: #333333;
+    --accent-red: #ff3333;
+    --font-mono: 'Courier New', Courier, monospace;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-mono);
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+header {
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+h1 {
+    font-size: 2.2rem;
+    margin: 0;
+    color: var(--text-highlight);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+h1::before {
+    content: "root@coa-guard:~# ";
+    color: #888;
+}
+
+header p {
+  color: var(--text-main);
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.btn {
+    background-color: transparent;
+    color: var(--text-highlight);
+    border: 1px solid var(--text-highlight);
+    padding: 0.6rem 1.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn:hover {
+    background-color: var(--text-highlight);
+    color: var(--bg-color);
+}
+
+.btn:disabled {
+    border-color: #555;
+    color: #555;
+    cursor: not-allowed;
+    background-color: transparent;
+}
+
+/* Dashboard Grid */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Terminal Card */
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 1.5rem;
+    position: relative;
+    transition: border-color 0.2s ease;
+}
+
+.card:hover {
+    border-color: var(--text-highlight);
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 6px;
+    height: 100%;
+    background-color: var(--border-color);
+    transition: background-color 0.2s ease;
+}
+
+.card:hover::before {
+    background-color: var(--text-highlight);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px dashed var(--border-color);
+}
+
+.card-title {
+    font-size: 1.1rem;
+    margin: 0;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 70%;
+}
+
+.data-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+}
+
+.label {
+    color: #777;
+}
+
+.label::after {
+    content: " .................";
+    color: #333;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.value {
+    color: var(--text-main);
+    text-align: right;
+}
+
+.badge {
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.badge.pass {
+    color: var(--text-highlight);
+}
+.badge.pass::before { content: "[ "; color: #555; }
+.badge.pass::after { content: " ]"; color: #555; }
+
+.badge.fail {
+    color: var(--accent-red);
+}
+.badge.fail::before { content: "[* "; color: #555; }
+.badge.fail::after { content: " *]"; color: #555; }
+
+.coa-link {
+  display: inline-block;
+  margin-top: 1.5rem;
+  color: #888;
+  text-decoration: none;
+  font-size: 0.85rem;
+  border-bottom: 1px dotted #555;
+  transition: all 0.2s;
+}
+
+.coa-link:hover {
+  color: var(--text-highlight);
+  border-bottom-color: var(--text-highlight);
+}
+
+/* Loader Animation */
+.loader {
+    display: none;
+    font-weight: bold;
+}
+.loader::after {
+    content: " /";
+    animation: spinner 0.5s infinite linear;
+    display: inline-block;
+}
+
+@keyframes spinner {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(90deg); }
+    50% { transform: rotate(180deg); }
+    75% { transform: rotate(270deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: left;
+    padding: 3rem;
+    border: 1px dashed var(--border-color);
+    background: #0d0d0d;
+}
+.empty-state h3 {
+    color: var(--text-highlight);
+    margin-top: 0;
+}
+.empty-state p {
+    color: #888;
+}

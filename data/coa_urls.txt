@@ -1,0 +1,9 @@
+# List of COA PDFs to download automatically into the pipeline.
+# You can paste absolute URLs here (one per line).
+# The Bash extraction script will isolate the URLs using AWK/Regex and download them.
+
+# (Your 23615.pdf from files/ was already moved manually to data/pdfs!)
+
+# Example Reference URLs:
+https://cannabisrealmny.com/dummy-download-1.pdf
+https://cannabisrealmny.com/dummy-download-2.pdf
